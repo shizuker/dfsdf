@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Box</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Market Box</h1>
+    <p>Каталог товаров</p>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>Подбор товаров</h2>
+        <form id="search-form">
+          <input id="search" placeholder="Название товара" aria-label="Поиск">
+          <button>Найти</button>
+          <label for="category">Категория</label>
+          <select id="category">
+            <option value="">Все категории</option>
+          </select>
+          <label for="sort">Сортировка</label>
+          <select id="sort">
+            <option value="">Без сортировки</option>
+            <option value="price-up">Сначала дешевле</option>
+            <option value="price-down">Сначала дороже</option>
+            <option value="rating-up">Рейтинг ↑</option>
+            <option value="rating-down">Рейтинг ↓</option>
+          </select>
+          <label class="checkbox">
+            <input id="favorites-only" type="checkbox">
+            Только избранное
+          </label>
+          <button id="reset" type="button" class="secondary">Сбросить</button>
+        </form>
+        <div id="categories-status" role="status"></div>
+      </section>
+      <section>
+        <h2>Новый товар</h2>
+        <form id="add-form" novalidate>
+          <label for="title">Название</label>
+          <input id="title" name="title">
+          <small id="title-error"></small>
+          <label for="price">Цена ($)</label>
+          <input id="price" name="price" type="number" step="0.01">
+          <small id="price-error"></small>
+          <label for="new-category">Категория</label>
+          <select id="new-category" name="category">
+            <option value="">Выберите категорию</option>
+          </select>
+          <small id="category-error"></small>
+          <label for="description">Описание</label>
+          <textarea id="description" name="description" rows="3"></textarea>
+          <small id="description-error"></small>
+          <button id="add-button">Добавить товар</button>
+          <div id="add-status" role="status"></div>
+        </form>
+      </section>
+    </aside>
+    <section class="catalog">
+      <h2>Товары</h2>
+      <div id="status" role="status"></div>
+      <div id="products"></div>
+      <button id="more" hidden>Показать ещё</button>
+    </section>
+  </main>
+  <div id="modal" hidden>
+    <section class="modal-box" role="dialog" aria-modal="true" aria-label="Товар">
+      <button id="close" aria-label="Закрыть">×</button>
+      <div id="details" role="status"></div>
+    </section>
+  </div>
+</body>
+</html>
